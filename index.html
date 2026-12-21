@@ -762,6 +762,25 @@
       a.by {
         margin-top: 6px;
       }
+      @media (max-width: 720px) {
+        .steps {
+          display: flex;
+          flex-wrap: nowrap;
+          gap: 6px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          margin-bottom: 8px;
+          padding-bottom: 6px;
+          scroll-snap-type: x proximity;
+          -webkit-overflow-scrolling: touch;
+        }
+        .steps button {
+          flex: none;
+          margin: 0;
+          white-space: nowrap;
+          scroll-snap-align: center;
+        }
+      }
       .controls button {
         min-width: 44px;
         justify-content: center;
@@ -15442,6 +15461,11 @@
         }
         function caption() {
           steps.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+          const on = steps[index],
+            row = on.parentNode;
+          // keep the current stage in view in the phone swipe row
+          if (row.scrollWidth > row.clientWidth)
+            row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
           let body = stages[index].firstElementChild.innerHTML;
           if (type?.value === "Plant")
             body = body
