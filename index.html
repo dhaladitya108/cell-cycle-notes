@@ -759,8 +759,8 @@
           font-size: 10pt;
         }
       }
-      a.by {
-        margin-top: 6px;
+      .hero .by {
+        font-size: 1em;
       }
       @media (max-width: 720px) {
         .steps {
@@ -790,19 +790,25 @@
         min-height: 0;
         padding: 0;
         background: none;
+        border-radius: 0;
         color: var(--a);
         font: inherit;
         letter-spacing: inherit;
         text-decoration: underline;
-        text-transform: none;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+        text-transform: inherit;
+      }
+      a.inl:hover {
+        transform: none;
+      }
+      @media screen and (max-width: 720px) {
+        .by a.inl {
+          display: inline-flex;
+          min-height: 44px;
+        }
       }
       @media print {
-        a.by {
-          display: inline-block;
-          min-height: 0;
-          padding: 5px 14px;
-          white-space: nowrap;
-        }
         .tips strong,
         .dark .tips strong {
           color: #a3412c;
@@ -876,7 +882,7 @@
               How does one cell become millions? Follow the DNA from its first
               copy to its place in a daughter nucleus.
             </p>
-            <a class="by" href="https://x.com/dhaladitya108" rel="noopener" target="_blank">@dhaladitya108</a>
+            <p class="by">By <a class="inl" href="https://x.com/dhaladitya108" rel="noopener" target="_blank">Dhal Aditya</a></p>
           </div>
           <div class="heroArt">
             <figure>
@@ -15005,7 +15011,7 @@
           inward animal furrow or outward plant plate. Nuclear divisions alone
           can produce a syncytium, as in liquid coconut endosperm.
         </p>
-        <small>Based on NCERT Class 11 Biology, Chapter 10 · <a class="inl" href="https://x.com/dhaladitya108" rel="noopener" target="_blank">@dhaladitya108</a></small>
+        <small>Based on NCERT Class 11 Biology, Chapter 10 · By <a class="inl" href="https://x.com/dhaladitya108" rel="noopener" target="_blank">Dhal Aditya</a></small>
       </section>
     </main>
     <script>
